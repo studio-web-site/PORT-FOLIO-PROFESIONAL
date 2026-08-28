@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  <title>PORTAFOLIO PROFESIONAL | ADG</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: #ffffff;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    /* Pantalla de carga mientras se inicializa el portafolio */
+    #loader {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background-color: #ffffff;
+      z-index: 10;
+      transition: opacity 0.4s ease, visibility 0.4s ease;
+    }
+
+    .spinner {
+      width: 45px;
+      height: 45px;
+      border: 5px solid #f3f3f3;
+      border-top: 5px solid #1a73e8;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      margin-bottom: 15px;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    #loader p {
+      color: #5f6368;
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    /* Marco incrustado */
+    iframe {
+      width: 100%;
+      height: 100vh;
+      border: none;
+      display: block;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Indicador de carga -->
+  <div id="loader">
+    <div class="spinner"></div>
+    <p>Cargando Portafolio Profesional...</p>
+  </div>
+
+  <!-- Portafolio Apps Script -->
+  <iframe 
+    id="appFrame"
+    src="https://script.google.com/macros/s/AKfycbx_M1jStW0Gwl4YaCTMh7rkOgcedS2AYfJCAEGuQgds7qmOjQzm2ckRsptgD9ScVapipA/exec" 
+    title="PORTAFOLIO PROFESIONAL | ADG"
+    allow="geolocation; microphone; camera; display-capture; autoplay; clipboard-write"
+    onload="hideLoader()">
+  </iframe>
+
+  <script>
+    function hideLoader() {
+      const loader = document.getElementById('loader');
+      if (loader) {
+        loader.style.opacity = '0';
+        loader.style.visibility = 'hidden';
+        setTimeout(() => {
+          loader.style.display = 'none';
+        }, 400);
+      }
+    }
+  </script>
+
+</body>
+</html>
